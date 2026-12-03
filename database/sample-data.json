@@ -1,0 +1,243 @@
+{
+  "_meta": {
+    "description": "DEMO SAMPLE DATASET for Motobond Industries Inventory Management System",
+    "isDemoData": true,
+    "note": "All records below are synthetic demo fixtures aligned with server/src/models.js and server/src/seed.js. No real company, customer, or production data is included.",
+    "exportInstructions": {
+      "mongoexportSingleCollection": "mongoexport --uri=\"<MONGODB_URI>\" --collection=products --out=products.json --jsonArray",
+      "collections": [
+        "products",
+        "vendors",
+        "rolls",
+        "purchases",
+        "transactions",
+        "enquiries",
+        "counters"
+      ],
+      "mongodumpFullBackup": "mongodump --uri=\"<MONGODB_URI>\" --out=./database/backup"
+    }
+  },
+  "products": [
+    {
+      "id": "demo-prod-01",
+      "name": "Double-Sided Tissue Tape 24 mm [DEMO]",
+      "sku": "MB-DST-24",
+      "category": "Double-Sided",
+      "tapeType": "Tissue carrier, acrylic adhesive",
+      "width": 24,
+      "thickness": 0.15,
+      "brand": "Motobond",
+      "manufacturer": "Motobond Industries",
+      "standardRollLength": 50,
+      "purchasePrice": 146,
+      "sellingPrice": 219,
+      "minStockLevel": 20,
+      "image": "double-sided",
+      "active": true
+    },
+    {
+      "id": "demo-prod-02",
+      "name": "Black PE Foam Tape 18 mm x 1.1 mm [DEMO]",
+      "sku": "MB-FB-18-11",
+      "category": "Foam",
+      "tapeType": "Closed-cell PE foam, double-coated",
+      "width": 18,
+      "thickness": 1.1,
+      "brand": "Motobond",
+      "manufacturer": "Motobond Industries",
+      "standardRollLength": 10,
+      "purchasePrice": 138,
+      "sellingPrice": 207,
+      "minStockLevel": 15,
+      "image": "foam",
+      "active": true
+    },
+    {
+      "id": "demo-prod-03",
+      "name": "PVC Insulation Tape 19 mm [DEMO]",
+      "sku": "MB-PVC-BLK-19",
+      "category": "PVC",
+      "tapeType": "Flame-retardant PVC, rubber adhesive",
+      "width": 19,
+      "thickness": 0.13,
+      "brand": "Motobond",
+      "manufacturer": "Motobond Industries",
+      "standardRollLength": 20,
+      "purchasePrice": 29,
+      "sellingPrice": 46,
+      "minStockLevel": 25,
+      "image": "pvc",
+      "active": true
+    },
+    {
+      "id": "demo-prod-04",
+      "name": "Crystal Clear BOPP Tape 48 mm x 45 um [DEMO]",
+      "sku": "MB-CLR-48-45",
+      "category": "Transparent",
+      "tapeType": "BOPP film, acrylic adhesive",
+      "width": 48,
+      "thickness": 0.045,
+      "brand": "Motobond",
+      "manufacturer": "Motobond Industries",
+      "standardRollLength": 65,
+      "purchasePrice": 61,
+      "sellingPrice": 94,
+      "minStockLevel": 20,
+      "image": "transparent",
+      "active": true
+    },
+    {
+      "id": "demo-prod-05",
+      "name": "Aluminium Foil Tape 50 mm x 50 um [DEMO]",
+      "sku": "MB-ALU-50-50",
+      "category": "Aluminium Foil",
+      "tapeType": "Aluminium foil, acrylic adhesive, liner",
+      "width": 50,
+      "thickness": 0.05,
+      "brand": "Motobond",
+      "manufacturer": "Motobond Industries",
+      "standardRollLength": 45,
+      "purchasePrice": 300,
+      "sellingPrice": 450,
+      "minStockLevel": 15,
+      "image": "foil",
+      "active": true
+    },
+    {
+      "id": "demo-prod-06",
+      "name": "General Purpose Masking Tape 24 mm [DEMO]",
+      "sku": "MB-MSK-GE-24",
+      "category": "Masking",
+      "tapeType": "Crepe paper, rubber adhesive",
+      "width": 24,
+      "thickness": 0.13,
+      "brand": "Motobond",
+      "manufacturer": "Motobond Industries",
+      "standardRollLength": 50,
+      "purchasePrice": 33,
+      "sellingPrice": 54,
+      "minStockLevel": 20,
+      "image": "masking",
+      "active": true
+    },
+    {
+      "id": "demo-prod-07",
+      "name": "Grey Industrial Cloth Tape 48 mm [DEMO]",
+      "sku": "MB-CLT-GRY-48",
+      "category": "Fabric",
+      "tapeType": "PE-coated cloth, rubber adhesive",
+      "width": 48,
+      "thickness": 0.28,
+      "brand": "Motobond",
+      "manufacturer": "Motobond Industries",
+      "standardRollLength": 25,
+      "purchasePrice": 164,
+      "sellingPrice": 246,
+      "minStockLevel": 20,
+      "image": "fabric",
+      "active": true
+    }
+  ],
+  "vendors": [
+    {
+      "id": "demo-vend-01",
+      "name": "Demo Supplier Alpha [DEMO]",
+      "contactPerson": "Demo Contact A",
+      "email": "demo-alpha@example.invalid",
+      "phone": "+91 90000 00001",
+      "address": "Demo Industrial Estate, Zone 1"
+    },
+    {
+      "id": "demo-vend-02",
+      "name": "Demo Supplier Beta [DEMO]",
+      "contactPerson": "Demo Contact B",
+      "email": "demo-beta@example.invalid",
+      "phone": "+91 90000 00002",
+      "address": "Demo Industrial Estate, Zone 2"
+    }
+  ],
+  "purchases": [
+    {
+      "id": "demo-pur-01",
+      "productId": "demo-prod-01",
+      "vendorId": "demo-vend-01",
+      "rollCount": 2,
+      "lengthPerRoll": 50,
+      "pricePerRoll": 146,
+      "purchaseOrder": "DEMO-PO-1001",
+      "invoiceNumber": "DEMO-INV-8001",
+      "purchaseDate": "2026-11-15",
+      "referenceNumber": "DEMO-GRN-5001",
+      "notes": "Demo stock receipt",
+      "rollIds": ["RL-DST-00001", "RL-DST-00002"],
+      "createdAt": "2026-11-15T09:30:00.000Z"
+    }
+  ],
+  "rolls": [
+    {
+      "id": "RL-DST-00001",
+      "productId": "demo-prod-01",
+      "vendorId": "demo-vend-01",
+      "purchaseId": "demo-pur-01",
+      "originalLength": 50,
+      "remainingLength": 32.5,
+      "costPerRoll": 146,
+      "status": "in-use",
+      "receivedAt": "2026-11-15T09:30:00.000Z",
+      "updatedAt": "2026-11-20T14:15:00.000Z"
+    },
+    {
+      "id": "RL-DST-00002",
+      "productId": "demo-prod-01",
+      "vendorId": "demo-vend-01",
+      "purchaseId": "demo-pur-01",
+      "originalLength": 50,
+      "remainingLength": 50,
+      "costPerRoll": 146,
+      "status": "available",
+      "receivedAt": "2026-11-15T09:30:00.000Z",
+      "updatedAt": "2026-11-15T09:30:00.000Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "demo-tx-01",
+      "type": "received",
+      "productId": "demo-prod-01",
+      "rollId": "RL-DST-00001",
+      "length": 50,
+      "lengthBefore": 0,
+      "lengthAfter": 50,
+      "reference": "DEMO-GRN-5001",
+      "details": "Received from Demo Supplier Alpha [DEMO]",
+      "performedBy": "Admin",
+      "createdAt": "2026-11-15T09:30:00.000Z"
+    },
+    {
+      "id": "demo-tx-02",
+      "type": "consumed",
+      "productId": "demo-prod-01",
+      "rollId": "RL-DST-00001",
+      "length": -17.5,
+      "lengthBefore": 50,
+      "lengthAfter": 32.5,
+      "reference": "DEMO-JOB-401",
+      "details": "Demo tape cut issued",
+      "performedBy": "Employee",
+      "createdAt": "2026-11-20T14:15:00.000Z"
+    }
+  ],
+  "enquiries": [
+    {
+      "id": "demo-enq-01",
+      "reference": "ENQ-2611-0001",
+      "name": "Demo Visitor",
+      "email": "demo-visitor@example.invalid",
+      "phone": "+91 90000 00099",
+      "company": "Demo Manufacturing Co.",
+      "message": "Demo enquiry for 24 mm double-sided tissue tape specifications.",
+      "status": "new",
+      "createdAt": "2026-11-22T10:00:00.000Z"
+    }
+  ]
+}
