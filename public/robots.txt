@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# Internal inventory portals are not intended for search results.
+Disallow: /employee/
+Disallow: /admin/
+
+Sitemap: https://www.motobondindustries.com/sitemap.xml

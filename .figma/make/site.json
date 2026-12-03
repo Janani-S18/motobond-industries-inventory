@@ -1,0 +1,15 @@
+{
+  "description": "Motobond Industries supplies double-sided, foam, PVC, transparent, aluminium foil, masking and fabric industrial adhesive tapes, backed by roll-level inventory traceability and dependable supply.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "Motobond Industries | Industrial Adhesive Tape Solutions",
+  "language": "en",
+  "openGraph": {
+    "image": "/assets/products/hero.jpg"
+  }
+}
