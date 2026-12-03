@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -29,11 +29,10 @@ import { api, errorMessage } from "@/lib/api";
 import { CATEGORIES, CATEGORY_IMAGE, imageUrl } from "@/lib/inventory";
 import { navigate } from "@/lib/router";
 import type { Category, Enquiry } from "@/lib/types";
-import { webglAvailable } from "@/components/three/support";
+import { prefersReducedMotion, webglAvailable } from "@/components/three/support";
 import SceneBoundary from "@/components/three/SceneBoundary";
 
 const HeroTapes = lazy(() => import("@/components/three/HeroTapes"));
-const ZigzagTape = lazy(() => import("@/components/three/ZigzagTape"));
 
 const SECTIONS = [
   { id: "home", label: "Home" },
@@ -96,22 +95,54 @@ export default function Website() {
   const [heroReady, setHeroReady] = useState(false);
   const onHeroReady = useCallback(() => setHeroReady(true), []);
   const [sendError, setSendError] = useState("");
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    const observer = new IntersectionObserver(
+    const updateScroll = () => {
+      setScrolled(window.scrollY > 12);
+      if (progressRef.current) {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.max(0, Math.min(1, window.scrollY / max));
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+    };
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll, { passive: true });
+
+    const navObserver = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActiveSection(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" },
     );
     SECTIONS.forEach((s) => {
       const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
+      if (el) navObserver.observe(el);
     });
+
+    const reveals = Array.from(document.querySelectorAll("main > .reveal-section"));
+    let revealObserver: IntersectionObserver | null = null;
+    if (prefersReducedMotion()) {
+      reveals.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              revealObserver?.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+      );
+      reveals.forEach((el) => revealObserver?.observe(el));
+    }
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+      navObserver.disconnect();
+      revealObserver?.disconnect();
     };
   }, []);
 
@@ -165,6 +196,7 @@ export default function Website() {
 
   return (
     <div className="site">
+      <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
       <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
         <div className="site-header-inner">
           <Logo onClick={() => go("home")} />
@@ -241,7 +273,7 @@ export default function Website() {
           </div>
         </section>
 
-        <section id="about" className="section">
+        <section id="about" className="section reveal-section">
           <div className="container">
             <div className="about-head">
               <div>
@@ -277,7 +309,7 @@ export default function Website() {
           </div>
         </section>
 
-        <section id="products" className="section tint">
+        <section id="products" className="section tint reveal-section">
           <div className="container">
             <div className="section-head">
               <div>
@@ -319,7 +351,7 @@ export default function Website() {
           </div>
         </section>
 
-        <section id="industries" className="section">
+        <section id="industries" className="section reveal-section">
           <div className="container">
             <div className="section-head">
               <div>
@@ -363,7 +395,7 @@ export default function Website() {
           </div>
         </section>
 
-        <section id="capabilities" className="section tint">
+        <section id="capabilities" className="section tint reveal-section">
           <div className="container cap">
             <div className="cap-visual">
               <TapeImage src={imageUrl("fabric")} alt="Industrial cloth tape roll" />
@@ -389,7 +421,7 @@ export default function Website() {
           </div>
         </section>
 
-        <section className="section why-band">
+        <section className="section why-band reveal-section">
           <div className="container">
             <div className="why-head">
               <div>
@@ -412,7 +444,7 @@ export default function Website() {
           </div>
         </section>
 
-        <section id="contact" className="section">
+        <section id="contact" className="section reveal-section">
           <div className="container contact">
             <div className="contact-info">
               <span className="kicker">05 · Contact</span>
@@ -488,14 +520,6 @@ export default function Website() {
           <span>Industrial Adhesive Tape Inventory Management System</span>
         </div>
       </footer>
-
-      {webgl && (
-        <SceneBoundary>
-          <Suspense fallback={null}>
-            <ZigzagTape />
-          </Suspense>
-        </SceneBoundary>
-      )}
 
       <Modal open={!!category} onClose={() => setCategory(null)} size="lg" title={category ? CATEGORY_COPY[category].title : ""} subtitle={category ? CATEGORY_COPY[category].text : ""}>
         {category && (
