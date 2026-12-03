@@ -5,6 +5,7 @@
    Motobond Industries — Light Purple + White design system
    ============================================================ */
 :root {
+  color-scheme: light only;
   --white: #ffffff;
   --lav-50: #f7f4fc;
   --lav-100: #efe8fa;
@@ -33,17 +34,36 @@
 
 @layer base {
   html {
+    color-scheme: light only;
+    background-color: #ffffff;
+    color: #29243a;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  body {
-    background: var(--white);
-    color: var(--ink);
+  body,
+  #root {
+    color-scheme: light only;
+    background-color: #ffffff;
+    color: #29243a;
     font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 15px;
     line-height: 1.55;
+  }
+
+  input,
+  select,
+  textarea,
+  option {
+    color-scheme: light only;
+    background-color: #ffffff;
+    color: #29243a;
+  }
+
+  ::placeholder {
+    color: #777184;
+    opacity: 1;
   }
 
   h1,
